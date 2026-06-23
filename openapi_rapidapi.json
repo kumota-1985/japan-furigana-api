@@ -1,0 +1,34 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Japanese Furigana / Kana Converter API",
+    "description": "Convert Japanese kanji text to hiragana, katakana and romaji in one call, with a per-word breakdown. Ideal for auto-filling name readings (furigana) on web forms. No external data — pure conversion.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    { "url": "https://japan-furigana-api.onrender.com" }
+  ],
+  "paths": {
+    "/v1/furigana": {
+      "get": {
+        "summary": "Kanji -> hiragana / katakana / romaji",
+        "description": "Convert Japanese text to all three reading forms, with per-word segments.",
+        "parameters": [
+          { "name": "text", "in": "query", "required": true, "schema": { "type": "string", "example": "東京都千代田区" } }
+        ],
+        "responses": { "200": { "description": "All reading forms + word segments" } }
+      }
+    },
+    "/v1/convert": {
+      "get": {
+        "summary": "Convert to a single form",
+        "description": "Return just one reading form (hiragana, katakana or romaji).",
+        "parameters": [
+          { "name": "text", "in": "query", "required": true, "schema": { "type": "string", "example": "山田太郎" } },
+          { "name": "to", "in": "query", "required": false, "schema": { "type": "string", "enum": ["hiragana", "katakana", "romaji"], "default": "hiragana" } }
+        ],
+        "responses": { "200": { "description": "The converted text" } }
+      }
+    }
+  }
+}
